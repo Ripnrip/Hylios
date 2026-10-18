@@ -3,6 +3,7 @@
 //  Hylios
 //
 
+import Inject
 import RoomPlan
 import SwiftUI
 
@@ -12,6 +13,9 @@ import SwiftUI
 /// those graced with a LiDAR scanner proceed to the scan; the rest are
 /// gently guided to the `UnsupportedDeviceView` — no harsh errors, only kindness.
 struct RootView: View {
+    // 💉 a familiar spirit that lets the foyer redecorate itself mid-debug, no full rebuild required
+    @ObserveInjection private var inject
+
     var body: some View {
         Group {
             if RoomCaptureSession.isSupported {
@@ -20,6 +24,7 @@ struct RootView: View {
                 UnsupportedDeviceView()
             }
         }
+        .enableInjection()
     }
 }
 

@@ -18,6 +18,10 @@ settings:
     ENABLE_USER_SCRIPT_SANDBOXING: "NO"
     MARKETING_VERSION: "2.0"
     CURRENT_PROJECT_VERSION: "260905005"
+packages:
+  Inject:
+    url: https://github.com/krzysztofzablocki/Inject.git
+    from: "1.5.2"
 targets:
   EtherealDimension:
     type: application
@@ -39,6 +43,7 @@ targets:
     dependencies:
       - target: HyliosScanActivity
         embed: true
+      - package: Inject
       # 🚪 App Clip deliberately NOT embedded (2026-09-05). Shipping a clip makes an
       #    App Clip default experience — a 3000×2000 card + subtitle — MANDATORY for
       #    App Store review, and that artwork doesn't exist yet. The HyliosClip target

@@ -12,6 +12,7 @@ import SwiftUI
 /// control returns here. Replaces the old "straight into the room scan" entry.
 struct ScanHub: View {
     @State private var mode: ScanMode?
+    @State private var showingHistory = false
 
     var body: some View {
         ZStack {
@@ -25,16 +26,25 @@ struct ScanHub: View {
                 }
                 .transition(.opacity)
             } else {
-                ScanChooser(onSelect: { mode = $0 })
+                ScanChooser(
+                    onSelect: { mode = $0 },
+                    onHistory: { showingHistory = true }
+                )
             }
         }
         .animation(.snappy, value: mode)
+        .sheet(isPresented: $showingHistory) {
+            NavigationStack {
+                ScanHistoryView(store: .shared)
+            }
+        }
     }
 }
 
-/// 🌟 The chooser — two cards, one decision.
+/// 🌟 The chooser — two lenses, one archive, one decision.
 private struct ScanChooser: View {
     let onSelect: (ScanMode) -> Void
+    let onHistory: () -> Void
 
     var body: some View {
         VStack(spacing: 28) {
@@ -70,6 +80,25 @@ private struct ScanChooser: View {
                     }
                     .foregroundStyle(.white)
                 }
+
+                // 📚 the archive — every crystal you've ever filed
+                Button(action: onHistory) {
+                    HStack(spacing: 14) {
+                        Image(systemName: "clock.arrow.circlepath")
+                            .font(.title2)
+                            .frame(width: 30)
+                            .foregroundStyle(.cyan)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Scan History").font(.headline)
+                            Text("Your captured spaces, kept and measured").font(.caption).foregroundStyle(.white.opacity(0.7))
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(.white.opacity(0.4))
+                    }
+                    .padding(16)
+                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16))
+                }
+                .foregroundStyle(.white)
             }
             .padding(.horizontal)
             Spacer()

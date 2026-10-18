@@ -59,7 +59,7 @@ struct RoomScanView: View {
             ScanProcessingView()
         case .done:
             if let url = model.exportedFileURL {
-                ScanDoneView(fileURL: url, sizeBytes: model.exportedFileSize, onRescan: model.reset)
+                ScanDoneView(fileURL: url, record: model.lastRecord, onRescan: model.reset)
             }
         case .failed(let message):
             ScanFailedView(message: message, onRetry: model.reset)
@@ -146,43 +146,78 @@ private struct ScanProcessingView: View {
     }
 }
 
-/// 💎 done — the crystal, ready to share.
+/// 💎 done — the crystal, ready to view, share, and remember.
 private struct ScanDoneView: View {
     let fileURL: URL
-    let sizeBytes: Int64
+    let record: ScanRecord?
     let onRescan: () -> Void
     @State private var animateSeal = false
+    @State private var showing3D = false
+
     var body: some View {
-        VStack(spacing: 20) {
-            Spacer()
-            Image(systemName: "checkmark.seal.fill")
-                .font(.system(size: 64))
-                .foregroundStyle(.green)
-                .overlay(SuccessCelebration()) // 🌟 the radiant bloom
-                .scaleEffect(animateSeal ? 1.0 : 0.4)
-                .animation(.bouncy, value: animateSeal)
-                .onAppear { animateSeal = true }
-            Text("Scan complete")
-                .font(.title.weight(.bold))
-                .foregroundStyle(.white)
-            Text(sizeBytes.formatted(.byteCount(style: .file)))
-                .font(.caption)
-                .foregroundStyle(.white.opacity(0.6))
-            ShareLink(item: fileURL, preview: SharePreview("Hylios Room Scan")) {
-                Label("Share USDZ", systemImage: "square.and.arrow.up")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
-                    .padding()
-            }
-            .buttonStyle(.borderedProminent)
-            Button(action: onRescan) {
-                Label("Scan another room", systemImage: "arrow.counterclockwise")
-                    .font(.subheadline.weight(.medium))
+        ScrollView {
+            VStack(spacing: 20) {
+                Image(systemName: "checkmark.seal.fill")
+                    .font(.system(size: 64))
+                    .foregroundStyle(.green)
+                    .overlay(SuccessCelebration()) // 🌟 the radiant bloom
+                    .scaleEffect(animateSeal ? 1.0 : 0.4)
+                    .animation(.bouncy, value: animateSeal)
+                    .onAppear { animateSeal = true }
+                    .padding(.top, 32)
+                Text("Scan complete")
+                    .font(.title.weight(.bold))
                     .foregroundStyle(.white)
+                Text((record?.fileSizeBytes ?? 0).formatted(.byteCount(style: .file)))
+                    .font(.caption)
+                    .foregroundStyle(.white.opacity(0.6))
+
+                if let record {
+                    EstimateCard(estimate: record.estimate)
+                        .padding(.horizontal)
+                }
+
+                Button {
+                    showing3D = true
+                } label: {
+                    Label("View in 3D", systemImage: "cube.transparent")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                }
+                .buttonStyle(.borderedProminent)
+                .padding(.horizontal)
+
+                ShareLink(item: fileURL, preview: SharePreview("Hylios Room Scan")) {
+                    Label("Share USDZ", systemImage: "square.and.arrow.up")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                }
+                .buttonStyle(.bordered)
+                .tint(.white)
+                .padding(.horizontal)
+
+                Button(action: onRescan) {
+                    Label("Scan another room", systemImage: "arrow.counterclockwise")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.white)
+                }
+                .padding(.top, 4)
+
+                if record != nil {
+                    Label("Kept in History", systemImage: "externaldrive.badge.checkmark")
+                        .font(.caption2)
+                        .foregroundStyle(.white.opacity(0.5))
+                        .padding(.bottom, 24)
+                }
             }
-            Spacer()
         }
-        .padding(.horizontal)
+        .scrollBounceBehavior(.basedOnSize)
+        .sheet(isPresented: $showing3D) {
+            QuickLookView(url: fileURL)
+                .ignoresSafeArea()
+        }
     }
 }
 

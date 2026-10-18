@@ -37,6 +37,9 @@ final class ScanModel {
     /// 📏 The crystal's weight (bytes) — a touch of mortal detail.
     var exportedFileSize: Int64 = 0
 
+    /// 📇 The persisted record (history + estimates) for the latest export.
+    var lastRecord: ScanRecord?
+
     /// 🔮 The lens itself, the session that drives it, and the live broadcast.
     private var captureView: RoomCaptureView?
     private let sessionConfig = RoomCaptureSession.Configuration()
@@ -71,6 +74,7 @@ final class ScanModel {
         capturedRoom = nil
         exportedFileURL = nil
         exportedFileSize = 0
+        lastRecord = nil
     }
 
     /// 📨 The Coordinator calls this when RoomPlan finishes.
@@ -87,7 +91,8 @@ final class ScanModel {
 
     // MARK: - Crystallization 🧊
 
-    /// Export the captured room into a shareable USDZ (parametric form).
+    /// Export the captured room into a shareable USDZ (parametric form), measure
+    /// it, and file the crystal away in the Hall (`ScanStore`).
     private func export(_ room: CapturedRoom) {
         let dir = FileManager.default.temporaryDirectory
             .appending(path: "HyliosExports", directoryHint: .isDirectory)
@@ -97,13 +102,36 @@ final class ScanModel {
             try? FileManager.default.removeItem(at: url) // clear the previous crystal
             try room.export(to: url, exportOptions: .parametric)
             let size = (try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? Int64) ?? 0
+            let estimate = RoomEstimate.from(room: room)
+            var finalURL = url
+            var record: ScanRecord?
+
+            // 🗄️ File it in the Hall — the temp export is a staging copy.
+            let filed = ScanRecord(
+                name: Date.now.formatted(date: .abbreviated, time: .shortened),
+                fileName: "Hylios-Room-\(UUID().uuidString.prefix(8)).usdz",
+                fileSizeBytes: size,
+                estimate: estimate
+            )
+            let store = ScanStore.shared
+            let destination = store.fileURL(for: filed)
+            do {
+                try FileManager.default.moveItem(at: url, to: destination)
+                store.add(filed)
+                finalURL = destination
+                record = filed
+            } catch {
+                Logger.scan.error("💥 Filing scan into history failed: \(error.localizedDescription)")
+            }
+
             capturedRoom = room
-            exportedFileURL = url
+            exportedFileURL = finalURL
             exportedFileSize = size
+            lastRecord = record
             phase = .done
             Haptic.success.play()
             endActivity("Saved")
-            Logger.scan.info("💎 Crystallized USDZ (\(size) bytes) → \(url.path)")
+            Logger.scan.info("💎 Crystallized USDZ (\(size) bytes, \(estimate.floorAreaM2) m²) → \(finalURL.path)")
         } catch {
             Logger.scan.error("💥 Export failed: \(error.localizedDescription)")
             phase = .failed(error.localizedDescription)
