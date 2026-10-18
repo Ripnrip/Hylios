@@ -17,6 +17,7 @@ struct RoomScanView: View {
     var body: some View {
         ZStack {
             MeshBackground()
+            lens // 🔭 must stay mounted from .scanning through .processing (see `lens`)
             content
                 .animation(.snappy, value: model.phase)
         }
@@ -29,6 +30,22 @@ struct RoomScanView: View {
                         .padding()
                 }
             }
+        }
+    }
+
+    /// 🔭 **The lens stays mounted through processing.** RoomPlan only delivers
+    /// `captureView(didPresent:)` while its view remains in the window hierarchy —
+    /// removing it at `.processing` (the old per-phase switch) killed the delegate
+    /// chain and stranded the app on the "Crystallizing" screen forever. Instead we
+    /// fade it out and keep it alive until `.done` / `.failed` / `reset()`.
+    @ViewBuilder private var lens: some View {
+        if model.phase == .scanning || model.phase == .processing {
+            RoomCaptureViewRepresentable(model: model)
+                .ignoresSafeArea()
+                .overlay(ScanBeamOverlay()) // 🔵 the sweeping gaze over the live lens
+                .opacity(model.phase == .processing ? 0 : 1)
+                .accessibilityHidden(model.phase == .processing)
+                .allowsHitTesting(model.phase != .processing)
         }
     }
 
@@ -82,13 +99,11 @@ private struct ScanIdleView: View {
     }
 }
 
-/// 🌌 scanning — the live lens + the seeker's Finish control.
+/// 🌌 scanning — the seeker's guide + Finish control.
+/// (The lens itself lives in `RoomScanView.lens` so it survives into `.processing`.)
 private struct ScanLiveView: View {
     @Bindable var model: ScanModel
     var body: some View {
-        RoomCaptureViewRepresentable(model: model)
-            .ignoresSafeArea()
-            .overlay(ScanBeamOverlay()) // 🔵 the sweeping gaze over the live lens
         VStack {
             Spacer()
             Text("Move slowly around the room")

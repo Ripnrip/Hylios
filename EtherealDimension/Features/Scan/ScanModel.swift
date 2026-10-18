@@ -132,10 +132,13 @@ final class ScanModel {
     }
 
     /// 🔁 Update the broadcast (called from sync entry points; spawns the async hop).
+    /// `Activity` is thread-safe but not `Sendable`-annotated in the current SDK —
+    /// hop it across via a `nonisolated(unsafe)` local to satisfy strict concurrency.
     private func updateActivity(_ label: String, progress: Double) {
         guard let activity else { return }
         let next = ScanActivityAttributes.ContentState(phaseLabel: label, progress: progress)
-        Task { await activity.update(.init(state: next, staleDate: nil)) }
+        nonisolated(unsafe) let sendable = activity
+        Task { await sendable.update(.init(state: next, staleDate: nil)) }
     }
 
     /// 🌇 End the broadcast.
@@ -143,6 +146,7 @@ final class ScanModel {
         guard let activity else { return }
         let final = ScanActivityAttributes.ContentState(phaseLabel: label, progress: 1)
         self.activity = nil
-        Task { await activity.end(.init(state: final, staleDate: nil), dismissalPolicy: .immediate) }
+        nonisolated(unsafe) let sendable = activity
+        Task { await sendable.end(.init(state: final, staleDate: nil), dismissalPolicy: .immediate) }
     }
 }
