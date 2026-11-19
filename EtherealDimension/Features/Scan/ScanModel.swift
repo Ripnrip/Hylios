@@ -81,6 +81,7 @@ final class ScanModel {
     func handleCaptureResult(_ room: CapturedRoom, error: Error?) {
         if let error {
             Logger.scan.error("💥 RoomPlan error: \(error.localizedDescription)")
+            Diag.event("scanCaptureFailed", message: String(describing: error))
             phase = .failed(error.localizedDescription)
             Haptic.error.play()
             endActivity("Failed")
@@ -122,6 +123,7 @@ final class ScanModel {
                 record = filed
             } catch {
                 Logger.scan.error("💥 Filing scan into history failed: \(error.localizedDescription)")
+                Diag.event("scanFileFailed", message: String(describing: error))
             }
 
             capturedRoom = room
@@ -134,6 +136,7 @@ final class ScanModel {
             Logger.scan.info("💎 Crystallized USDZ (\(size) bytes, \(estimate.floorAreaM2) m²) → \(finalURL.path)")
         } catch {
             Logger.scan.error("💥 Export failed: \(error.localizedDescription)")
+            Diag.event("scanExportFailed", message: String(describing: error))
             phase = .failed(error.localizedDescription)
             Haptic.error.play()
             endActivity("Failed")

@@ -14,6 +14,10 @@ import SwiftUI
 /// out of thin air — no storyboards, no scenes, just pure motion and light.
 @main
 struct HyliosApp: App {
+    init() {
+        Diag.event("appLaunch")
+    }
+
     /// 🌟 The body of the spell — a single window onto the dimension.
     var body: some Scene {
         WindowGroup {

@@ -13,6 +13,7 @@ import SwiftUI
 struct ScanHub: View {
     @State private var mode: ScanMode?
     @State private var showingHistory = false
+    @State private var showingDiagnostics = false
 
     var body: some View {
         ZStack {
@@ -28,7 +29,8 @@ struct ScanHub: View {
             } else {
                 ScanChooser(
                     onSelect: { mode = $0 },
-                    onHistory: { showingHistory = true }
+                    onHistory: { showingHistory = true },
+                    onDiagnostics: { showingDiagnostics = true }
                 )
             }
         }
@@ -38,6 +40,11 @@ struct ScanHub: View {
                 ScanHistoryView(store: .shared)
             }
         }
+        .sheet(isPresented: $showingDiagnostics) {
+            NavigationStack {
+                DiagnosticsView()
+            }
+        }
     }
 }
 
@@ -45,6 +52,7 @@ struct ScanHub: View {
 private struct ScanChooser: View {
     let onSelect: (ScanMode) -> Void
     let onHistory: () -> Void
+    let onDiagnostics: () -> Void
 
     var body: some View {
         VStack(spacing: 28) {
@@ -91,6 +99,25 @@ private struct ScanChooser: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Scan History").font(.headline)
                             Text("Your captured spaces, kept and measured").font(.caption).foregroundStyle(.white.opacity(0.7))
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(.white.opacity(0.4))
+                    }
+                    .padding(16)
+                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16))
+                }
+                .foregroundStyle(.white)
+
+                // 🐞 the bug menu — telemetry + failure history
+                Button(action: onDiagnostics) {
+                    HStack(spacing: 14) {
+                        Image(systemName: "ladybug")
+                            .font(.title2)
+                            .frame(width: 30)
+                            .foregroundStyle(.cyan)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Diagnostics").font(.headline)
+                            Text("Failure history and app telemetry").font(.caption).foregroundStyle(.white.opacity(0.7))
                         }
                         Spacer()
                         Image(systemName: "chevron.right").font(.caption).foregroundStyle(.white.opacity(0.4))

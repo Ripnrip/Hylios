@@ -51,9 +51,11 @@
 		C6929EC58585C7AB4A97DCC6 /* UnsupportedDeviceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2434ABC63FC855981048A19 /* UnsupportedDeviceView.swift */; };
 		C6F7AB28708B3FCAE9EFF673 /* RoomEstimate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F421328733E7ED795F3D2B2 /* RoomEstimate.swift */; };
 		C841A471C2B20FF8D673E82F /* MeshBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A6C4F1BDC1810A76AB178ED /* MeshBackground.swift */; };
+		D13EF58B05C8B7F98F633487 /* HermesDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59B9254016462BB8CFBC605B /* HermesDiagnostics.swift */; };
 		D1401356B2200FF871E3AAE0 /* EtherealDimensionUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DB326ABB8E8E00ECBEC1841 /* EtherealDimensionUITestsLaunchTests.swift */; };
 		DB1E39450920C9D2B102D66F /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62CB2DEFEFB97FF134487851 /* Haptics.swift */; };
 		DD475BC7D32B080AD76982EA /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60B3E06AA77F90C123BA72C8 /* Logger.swift */; };
+		DD9505F4A97A252A6D2C97E0 /* HermesDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59B9254016462BB8CFBC605B /* HermesDiagnostics.swift */; };
 		E3083BEE3849285FD57286EB /* HyliosScanActivity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6FA22FF5FDF1DA52F6E253CA /* HyliosScanActivity.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		E34BF35BE4AA9B4A0ADD5809 /* ScanMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD61890D1A5DA31FA248206F /* ScanMode.swift */; };
 		E9EF057D4865087AAE001731 /* QuickLookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 904BE27F733B6346255E9825 /* QuickLookView.swift */; };
@@ -121,6 +123,7 @@
 		4B8624ED2D733F617ED7ABCC /* ScanModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanModel.swift; sourceTree = "<group>"; };
 		4BF9F852D198DC7AF979583A /* ScanRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanRecord.swift; sourceTree = "<group>"; };
 		5999F753AB3033458B3539E8 /* ScanHub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanHub.swift; sourceTree = "<group>"; };
+		59B9254016462BB8CFBC605B /* HermesDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HermesDiagnostics.swift; sourceTree = "<group>"; };
 		60B3E06AA77F90C123BA72C8 /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
 		62CB2DEFEFB97FF134487851 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
 		632C6194F5639A9DD73D67EF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -313,6 +316,7 @@
 				0381A8D61F157566577B0FEA /* Features */,
 				A128011B3429C05C5E369359 /* UI */,
 				632C6194F5639A9DD73D67EF /* Assets.xcassets */,
+				59B9254016462BB8CFBC605B /* HermesDiagnostics.swift */,
 				3B8091B39324A4356EC84A26 /* HyliosApp.swift */,
 			);
 			path = EtherealDimension;
@@ -532,6 +536,7 @@
 			files = (
 				66C20011E082B29316186289 /* EstimateCard.swift in Sources */,
 				4F491647C234926BCF90228E /* Haptics.swift in Sources */,
+				D13EF58B05C8B7F98F633487 /* HermesDiagnostics.swift in Sources */,
 				FAB3E49EBCB4E56F464543CA /* HyliosApp.swift in Sources */,
 				12EEA17EB8632404515D1441 /* Logger.swift in Sources */,
 				0394C0AE67DAB029DEC0B3E4 /* MeshBackground.swift in Sources */,
@@ -564,6 +569,7 @@
 			files = (
 				BD5CE8ABE5794EAF3275D6B5 /* EstimateCard.swift in Sources */,
 				DB1E39450920C9D2B102D66F /* Haptics.swift in Sources */,
+				DD9505F4A97A252A6D2C97E0 /* HermesDiagnostics.swift in Sources */,
 				733808AF493AB7AB6C33F473 /* HyliosClipApp.swift in Sources */,
 				DD475BC7D32B080AD76982EA /* Logger.swift in Sources */,
 				C841A471C2B20FF8D673E82F /* MeshBackground.swift in Sources */,
