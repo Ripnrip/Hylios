@@ -35,7 +35,7 @@ Then: create new experiences → mark the two legacy ones `removed`.
 
 ## 🔜 Next up
 
-- [ ] 🔺 **Device QA on a LiDAR iPhone Pro** — RoomPlan and Object Capture have never been exercised on real hardware. The object-capture orbit in particular is untested end-to-end. Simulator cannot do this. ⚠️⚠️ **2.0 is now LIVE ON THE STORE without this ever having happened** — real users are ahead of us on the scan flow. Highest-priority item in this file.
+- [ ] 🔺 **Device QA on a LiDAR iPhone Pro** — RoomPlan and Object Capture have never been exercised on real hardware. The object-capture orbit in particular is untested end-to-end. Simulator cannot do this. ⚠️⚠️ **2.0 is now LIVE ON THE STORE without this ever having happened** — real users are ahead of us on the scan flow. Highest-priority item in this file. *(2026-12-08: finally unblocked — build `261208001` is `IN_BETA_TESTING` in TestFlight with auto-notify on, and it contains the Crystallizing fix. Install it, scan a room, confirm the model lands in History.)*
 - [ ] **Build the `/scan` landing page** on etherealdimension.io — the AASA advertises `applinks` for `/scan` and `/scan/*`, but the route 404s today. Universal links into the app will fail until it exists.
 - [ ] **App Clip card artwork (3000×2000) + subtitle** — re-enable the clip: uncomment the `HyliosClip` dependency in `project.yml`, create the App Clip **default** experience in ASC (card is mandatory for review once a build embeds a clip), rebuild, resubmit.
 - [ ] **Decide ordering vs website PR #3** ("repo diet + README truth pass") — still unmerged, and it deletes ~155MB from the tree.

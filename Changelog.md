@@ -4,6 +4,92 @@
 
 ---
 
+## 2026-12-08: "The Fix That Was Already Written" 🔮📦
+
+### 🌟 The Tale
+
+Gurinder opened the shipping app today and said it sucks. He was right — and the bruise is that
+the app he described is not the app in this repo. The store still served build `260905005` from
+September 4th, and **nothing had been uploaded in the ninety-five days since.** Three commits sat
+on `feat/swiftui-revival`, unpushed *and* unshipped:
+
+- `509fb78` (Oct 17) — unstick the **Crystallizing** screen. The RoomPlan lens was unmounting
+  mid-processing, so a scan could never finish. Fixed on October 17th. Still live for the public.
+- `573a541` (Oct 17) — scan viewer, history hall, room estimates. 924 lines, with tests.
+- `ebc0ebc` (Nov 19) — HermesDiagnostics telemetry + in-app bug menu (HAB-1602).
+
+So the complaint was never really about the scanner. It was a **distribution failure wearing a
+quality costume.** The work was done. It just had never left a laptop.
+
+The whole chain took about forty minutes, most of that waiting on Apple to digest the binary.
+
+### 📦 What We Accomplished (every line read back from App Store Connect, not inferred)
+
+- 🧪 Branch gate: `xcodebuild test` → **TEST SUCCEEDED**, 6 tests / 0 failures, on iPhone 17 Pro
+  (iOS 26.5)
+- 🚚 Pushed `feat/swiftui-revival` to `Ripnrip/Hylios` — the three commits existed only on this
+  disk before today (one copy of finished work, for eleven weeks)
+- 🔢 Bumped **at the source** in `project.yml`: `2.0/260905005` → `2.1/261208001`,
+  `xcodegen generate`, then verified the generated plists — app *and* widget appex both report
+  `2.1 / 261208001`, `CFBundlePackageType: APPL`, orientations present, no App Clip embedded
+- 🎭 `** ARCHIVE SUCCEEDED **` · `Upload succeeded` · `** EXPORT SUCCEEDED **`, zero `error:` lines
+- 📤 Build `261208001` → `PROCESSING` → **`VALID`**, no warnings, no errors on `buildUploads`
+- 🧾 Export compliance answered (`usesNonExemptEncryption: false`); build attached to the 2.1 version
+- 🚦 **Submitted to App Review** — `reviewSubmission abff4c9a…` → `WAITING_FOR_REVIEW`, and
+  `appVersionState` on 2.1 → `WAITING_FOR_REVIEW`
+- 📲 TestFlight: `internalBuildState: IN_BETA_TESTING`, `autoNotifyEnabled: true`, 20 testers —
+  the fixed build was installable on a real phone ~15 minutes before Apple ever saw it
+
+### 🔐 The age-rating questionnaire, round two
+
+`POST /v1/reviewSubmissionItems` rejected with the familiar
+`STATE_ERROR.ENTITY_STATE_INVALID` — and the `meta.associatedErrors` pointer again named a
+resource we could not `GET` (`ageRatingDeclarations` allows `UPDATE` only). Two lessons the 2.0
+entry recorded, re-paid in full:
+
+1. The declaration that needs answering lives on the **draft appInfo** (`d75ff7a0…`,
+   `PREPARE_FOR_SUBMISSION`), not the live one — and its id is the appInfo id, *not* the id the
+   error pointer prints (that one is the version id, which 404s).
+2. Apple grew **another** mandatory question since September: `socialMedia`. Types also drifted —
+   seven of the classic answers are enums (`NONE` / `INFREQUENT_OR_MILD` / `FREQUENT_OR_INTENSE`),
+   `ageAssurance` is a **boolean** despite reading like an enum, and four plausible names
+   (`terrorism`, `gambling`-adjacent `violenceOrShockThemes`, `userReviewsOrGuides`,
+   `sexualContentGraphicOrNudityGraphic`) simply do not exist. The payload narrates all of this if
+   you send a wrong guess and read the whole body.
+
+### 📋 TODO Carried Forward
+
+- [ ] ⚠️ **Device QA on real LiDAR hardware — still not done.** The paired iPhone 14 Pro would not
+  become an available build destination (locked or off-network), so install-and-scan was never
+  exercised on hardware. The archive proves it *compiles* for arm64 device; it does not prove the
+  scan *completes*. Now testable: `261208001` is in TestFlight.
+- [ ] `releaseType` for 2.1 is **`AFTER_APPROVAL`**, deliberately — 2.0 sat three days at
+  `PENDING_DEVELOPER_RELEASE` because MANUAL was set back when releasing was theoretical. Do not
+  regress this.
+- [ ] `/scan` on etherealdimension.io still 404s while the AASA advertises it.
+- [ ] Screenshots are still 1.x-era; 2.1 inherited them intact (29 assets, all `COMPLETE`), which
+  clears review but not the marketing problem.
+- [ ] App Clip still parked (3000×2000 card artwork + subtitle outstanding).
+- [ ] Mirror push to `gthemystic/Hylios` failed — access rights / repo missing. `Ripnrip` has it.
+
+### 🪞 Reflection
+
+September's entry warned about *how long a confident wrong answer stays believed*. This one is the
+inverse mistake, and arguably worse: a **correct** answer — fixed, committed, tested, written up —
+that stayed believed as "shipped" while it was only ever *committed*. `git log` and the App Store
+are different systems, and for eleven weeks we consulted the wrong one.
+
+The cheapest diagnostic in the whole episode was
+`GET /v1/apps/{id}/builds | newest uploadedDate`. One call. It would have answered "is the app we
+built the app people are using?" in two seconds, and instead we kept assuming the answer was yes
+because the commits felt recent. From now on: **shipping state lives in App Store Connect, not in
+git** — read it back before defending a build's quality to anyone.
+
+*The scanner was fine in September. The fix was fine in October. The store build was still the old
+one in December.* 🛸
+
+---
+
 ## 2026-09-09: "Shipped, Actually — A Two-Year Fermentation, Finally Uncorked" 🍾📦
 
 ### 🌟 The Tale
