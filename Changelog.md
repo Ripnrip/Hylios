@@ -4,6 +4,49 @@
 
 ---
 
+## 2026-09-09: "Shipped, Actually — A Two-Year Fermentation, Finally Uncorked" 🍾📦
+
+### 🌟 The Tale
+
+Four days ago this app had a **thirteen-month-old expired build** as its most recent artifact and a sticky note on the fridge that said *the CLI is blocked, use the GUI someday.* Today `GET /v1/apps/6474466548/appStoreVersions` answers:
+
+```
+2.0    READY_FOR_SALE    appVersionState=READY_FOR_DISTRIBUTION
+```
+
+**Hylios 2.0 is on the App Store.** The whole SwiftUI revival — RoomPlan, Object Capture, Live Activities, the lot — is finally in the hands of people who are not us.
+
+The last leg was the least dramatic and that's the point. Apple approved it sometime over the weekend and parked it at `PENDING_DEVELOPER_RELEASE`, because we'd set `releaseType: MANUAL` back when "release" was a theoretical concern. It sat there approved for three days — not blocked, not pending anything, just waiting for a human to agree that it was real. Then someone pressed the button.
+
+Worth marking what the four-day sprint actually cost, because the ledger is funny: **four command-line flags** (the `exportArchive` auth incantation that had been "impossible" since August 11th), **two Info.plist keys** we'd been warned about in our own build log, **one device-family string** that had silently opted the app into iPad and its mandatory screenshots, **one App Clip** unembedded for want of a 3000×2000 card, and **seven age-rating checkboxes** invented by Apple sometime after our 1.x-era draft was written. Not one of those was a code change. The scanner never needed fixing. The scanner was fine the whole time.
+
+### 📦 What We Accomplished
+
+- 🍾 **2.0 is LIVE** — `READY_FOR_SALE`, build `260905005`, first App Store release since 1.3
+- ✅ Review submission `23f7c549…` closed out `COMPLETE`
+- 🎯 The full four-day chain, start to finish: expired-build diagnosis → export signing root cause → three validation rejections fixed at the source → AASA deployed → App Clip parked → device family corrected → age rating completed → submitted → approved → **released**
+- 📚 Five durable memory files banked from the run (export signing, plist discipline, App Clip immutability, device-family/screenshots, the 409 `associatedErrors` recipe) — the next iOS ship starts several days ahead of this one
+
+### 📋 TODO Carried Forward
+
+- [ ] ⚠️ **Device QA on real LiDAR hardware** — *still* never done. Apple's reviewer and now the general public are both ahead of us on this. It shipped, which is genuine signal, but "approved" is not "we watched someone scan a room." Highest-value hour available right now.
+- [ ] 📌 **PINNED:** App Clip — card artwork (3000×2000 + subtitle) → re-embed the target → default experience → 2.1
+- [ ] `/scan` on etherealdimension.io still 404s while the AASA advertises it
+- [ ] 2.0 shipped on 1.x-era screenshots; refresh for 2.1
+- [ ] Website PR #3 ("repo diet") still unmerged
+
+### 🪞 Reflection
+
+The honest lesson of this whole arc isn't technical, it's about **how long a confident wrong answer stays believed.** August wrote "CLI blocked, use the GUI" and that closed the question for twenty-five days — not because anyone verified it, but because it had been *answered*, and answered questions don't get re-opened. I repeated the pattern in miniature twice more: the "Apple Development" signing red herring, and calling a 409 content-free while its `meta.associatedErrors` block sat four levels down in a body I kept truncating at 500 characters.
+
+Every single blocker announced itself. The orientation warning was in the build log. The age rating answer was in the error payload. The device family was in the diff. Nothing was hidden — it was all just *below the fold* of where we'd decided to stop reading.
+
+And then there's the three days at `PENDING_DEVELOPER_RELEASE`. Approved, finished, one API call from the store, waiting on nobody but us. There's a version of this where that state lasts another thirteen months and nobody notices, because it doesn't look like a problem — it looks like a step that's already done.
+
+*Thirteen months in the hangar, four days of flags and checkboxes, three days of a green light nobody looked at. The scanner works. It always worked.* ✨🛸
+
+---
+
 ## 2026-09-05 (later): "The Silent Questionnaire, or: What the 409 Wouldn't Say" 🎭🎂
 
 ### 🌟 The Tale
